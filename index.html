@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <title>Halol Qarz — moliyaviy hisobot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">H</div>
+          <div>
+            <strong>Halol Qarz</strong>
+            <span>Moliyaviy hisobot</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Asosiy menyu">
+          <button class="nav-item active" data-view="dashboard">
+            <span class="nav-icon">⌂</span>
+            <span>Boshqaruv</span>
+          </button>
+          <button class="nav-item" data-view="debts">
+            <span class="nav-icon">≋</span>
+            <span>Qarzlar</span>
+          </button>
+          <button class="nav-item" data-view="persons">
+            <span class="nav-icon">♙</span>
+            <span>Shaxslar</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="security-card">
+            <span class="security-dot"></span>
+            <div>
+              <strong>Xavfsiz tizim</strong>
+              <small>Ma'lumotlar himoyalangan</small>
+            </div>
+          </div>
+          <button class="profile" id="profileButton" type="button">
+            <span class="avatar">AA</span>
+            <span>
+              <strong>Admin</strong>
+              <small>Boshqaruvchi</small>
+            </span>
+            <span class="chevron">›</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" type="button" aria-label="Menyuni ochish">☰</button>
+          <div class="topbar-title">
+            <span id="pageEyebrow">Umumiy ko'rinish</span>
+            <h1 id="pageTitle">Xayrli kun, Admin</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="themeButton" type="button" aria-label="Mavzuni o'zgartirish">◐</button>
+            <button class="outline-button top-payment-button" id="addPaymentButton" type="button">
+              <span>✓</span> To‘lov
+            </button>
+            <button class="primary-button" id="addDebtButton" type="button">
+              <span>＋</span> Yangi qarz
+            </button>
+          </div>
+        </header>
+
+        <div class="content" id="content">
+          <section class="view active" id="dashboardView">
+            <div class="stats-grid">
+              <article class="stat-card clickable" role="button" tabindex="0" data-summary="receivable">
+                <div class="stat-head">
+                  <span class="stat-icon green">↓</span>
+                  <span class="stat-label">Mendan qarzdorlar</span>
+                </div>
+                <div class="stat-value" id="receivableTotal">0 <small>UZS</small></div>
+                <div class="stat-foot"><span class="trend up">↑ 12%</span><span>o'tgan oyga nisbatan</span></div>
+              </article>
+              <article class="stat-card clickable" role="button" tabindex="0" data-summary="payable">
+                <div class="stat-head">
+                  <span class="stat-icon orange">↑</span>
+                  <span class="stat-label">Men qarzdorman</span>
+                </div>
+                <div class="stat-value" id="payableTotal">0 <small>UZS</small></div>
+                <div class="stat-foot"><span class="trend down">↓ 4%</span><span>o'tgan oyga nisbatan</span></div>
+              </article>
+              <article class="stat-card clickable" role="button" tabindex="0" data-summary="persons">
+                <div class="stat-head">
+                  <span class="stat-icon blue">◎</span>
+                  <span class="stat-label">Jami shaxslar</span>
+                </div>
+                <div class="stat-value" id="personCount">0 <small>ta</small></div>
+                <div class="stat-foot"><span class="mini-avatars" id="miniAvatars"></span><span>Faol hisoblar</span></div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="panel recent-panel">
+                <div class="panel-head">
+                  <div>
+                    <span class="panel-kicker">Oxirgi harakatlar</span>
+                    <h2>Qarzlar tarixi</h2>
+                  </div>
+                  <button class="text-button" data-view-target="debts">Barchasini ko'rish →</button>
+                </div>
+                <div class="debt-list" id="recentDebts"></div>
+              </section>
+
+              <section class="panel qr-panel">
+                <div class="panel-head">
+                  <div>
+                    <span class="panel-kicker">Tezkor ulanish</span>
+                    <h2>QR-kod</h2>
+                  </div>
+                </div>
+                <div class="qr-card">
+                  <div class="qr-frame">
+                    <img id="qrImage" alt="Halol Qarz QR kodi" />
+                  </div>
+                  <strong>Saytga kirish</strong>
+                  <span>Telefon kamerasi orqali skanerlang</span>
+                  <button class="outline-button" id="copyLinkButton" type="button">Havolani nusxalash</button>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view" id="debtsView">
+            <div class="toolbar">
+              <label class="search-box">
+                <span>⌕</span>
+                <input id="debtSearch" type="search" placeholder="Shaxs yoki izoh bo'yicha qidirish" />
+              </label>
+              <select id="debtFilter" class="filter-select" aria-label="Qarz turi">
+                <option value="all">Barcha qarzlar</option>
+                <option value="receivable">Mendan qarzdorlar</option>
+                <option value="payable">Men qarzdorman</option>
+              </select>
+            </div>
+            <section class="panel table-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="panel-kicker">Ro'yxat</span>
+                  <h2>Barcha qarzlar</h2>
+                </div>
+                <span class="count-badge" id="debtCount">0 ta</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Shaxs</th>
+                      <th>Yo'nalish</th>
+                      <th>Summa</th>
+                      <th>Izoh</th>
+                      <th>Sana</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="debtTable"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section class="view" id="personsView">
+            <div class="toolbar">
+              <label class="search-box">
+                <span>⌕</span>
+                <input id="personSearch" type="search" placeholder="Shaxsni qidirish" />
+              </label>
+              <button class="primary-button" id="addPersonButton" type="button"><span>＋</span> Yangi shaxs</button>
+            </div>
+            <div class="person-grid" id="personGrid"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="debtModal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="debtModalTitle">
+        <div class="modal-head">
+          <div>
+            <span class="panel-kicker">Yangi yozuv</span>
+            <h2 id="debtModalTitle">Qarz qo'shish</h2>
+          </div>
+          <button class="modal-close" type="button" data-close-modal>×</button>
+        </div>
+        <form id="debtForm">
+          <label>
+            Shaxs
+            <input id="debtPerson" type="text" list="personOptions" placeholder="Ismni tanlang yoki yozing" required />
+            <datalist id="personOptions"></datalist>
+          </label>
+          <div class="form-row">
+            <label>
+              Yo'nalish
+              <select id="debtType" required>
+                <option value="receivable">Mendan qarzdor</option>
+                <option value="payable">Men qarzdorman</option>
+              </select>
+            </label>
+            <label>
+              Summa (UZS)
+              <input id="debtAmount" type="number" min="1" step="1000" placeholder="1 200 000" required />
+            </label>
+          </div>
+          <label>
+            Izoh
+            <input id="debtNote" type="text" placeholder="Masalan: Uying uchun yordam" />
+          </label>
+          <label>
+            Sana
+            <input id="debtDate" type="date" required />
+          </label>
+          <div class="modal-actions">
+            <button class="outline-button" type="button" data-close-modal>Bekor qilish</button>
+            <button class="primary-button" type="submit">Saqlash</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="personModal" aria-hidden="true">
+      <div class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="personModalTitle">
+        <div class="modal-head">
+          <div>
+            <span class="panel-kicker">Yangi profil</span>
+            <h2 id="personModalTitle">Shaxs qo'shish</h2>
+          </div>
+          <button class="modal-close" type="button" data-close-modal>×</button>
+        </div>
+        <form id="personForm">
+          <label>
+            Ism familiya
+            <input id="personName" type="text" placeholder="Masalan: Afzal Aka" required />
+          </label>
+          <label>
+            Telefon raqam
+            <input id="personPhone" type="tel" placeholder="+998 90 123 45 67" />
+          </label>
+          <div class="modal-actions">
+            <button class="outline-button" type="button" data-close-modal>Bekor qilish</button>
+            <button class="primary-button" type="submit">Saqlash</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="summaryModal" aria-hidden="true">
+      <div class="modal summary-modal" role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
+        <div class="modal-head">
+          <div>
+            <span class="panel-kicker" id="summaryModalKicker">Hisobot</span>
+            <h2 id="summaryModalTitle">Shaxslar ro'yxati</h2>
+          </div>
+          <button class="modal-close" type="button" data-close-modal>×</button>
+        </div>
+        <div class="summary-list" id="summaryList"></div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="paymentModal" aria-hidden="true">
+      <div class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+        <div class="modal-head">
+          <div>
+            <span class="panel-kicker">Qarzni kamaytirish</span>
+            <h2 id="paymentModalTitle">To‘lov qo‘shish</h2>
+          </div>
+          <button class="modal-close" type="button" data-close-modal>×</button>
+        </div>
+        <form id="paymentForm">
+          <label>
+            Shaxs
+            <select id="paymentPerson" required></select>
+          </label>
+          <label>
+            To‘lov yo‘nalishi
+            <select id="paymentType" required>
+              <option value="receivable">U mendan qarzini to‘ladi</option>
+              <option value="payable">Men uning qarzini to‘ladim</option>
+            </select>
+          </label>
+          <label>
+            To‘langan summa (UZS)
+            <input id="paymentAmount" type="number" min="1" step="1000" placeholder="700 000" required />
+          </label>
+          <label>
+            Sana
+            <input id="paymentDate" type="date" required />
+          </label>
+          <div class="modal-actions">
+            <button class="outline-button" type="button" data-close-modal>Bekor qilish</button>
+            <button class="primary-button" type="submit">To‘lovni saqlash</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
